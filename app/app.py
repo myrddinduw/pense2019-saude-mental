@@ -249,6 +249,7 @@ def pagina_acumulo():
                  color_discrete_sequence=[VERMELHO],
                  hover_data={"_mais": False, "_menos": False, "rótulo": False, "% dos alunos": ":.1f"})
     fig.update_traces(textposition="inside", insidetextanchor="end")
+    fig.update_xaxes(type="category")  # sem isso o Plotly lê "0".."3" como números e descarta "4 ou mais"
     st.plotly_chart(estilo(fig, 420, "Nº de vulnerabilidades relatadas", f"% — {pn.ROTULOS[y]}"))
     c1, c2 = st.columns(2)
     c1.metric("Alunos com 3 ou mais", pct(t.iloc[3:]["% dos alunos"].sum()))
