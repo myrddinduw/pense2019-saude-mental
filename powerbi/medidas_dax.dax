@@ -1,0 +1,54 @@
+// ============================================================
+// Medidas sugeridas — Observatório Estatístico de Saúde Mental
+// Tabela: analitica_pense2019 (mesma base do app: data/processed/analitica_pense2019.csv.gz)
+// IMPORTANTE: todas usam o PESO amostral e o domínio (dom = TRUE: alunos de 13 a 17 anos).
+// Sem peso, os percentuais por UF mudam até 4,8 p.p. (Maranhão: 17,6% sem peso x 12,8% no app).
+// Pequenas diferenças (até ~1 p.p.) para o app vêm da pós-estratificação, que o DAX não faz.
+// Para números IDÊNTICOS ao app/vídeo, use as tabelas pbi_*.csv (Opção A do guia).
+// ============================================================
+
+Alunos na amostra =
+CALCULATE ( COUNTROWS ( analitica_pense2019 ), analitica_pense2019[dom] = TRUE () )
+
+Alunos representados =
+CALCULATE ( SUM ( analitica_pense2019[peso] ), analitica_pense2019[dom] = TRUE () )
+
+% Sofrimento frequente =
+VAR Num =
+    CALCULATE (
+        SUM ( analitica_pense2019[peso] ),
+        analitica_pense2019[dom] = TRUE (),
+        analitica_pense2019[autoavaliacao_neg] = 1
+    )
+VAR Den =
+    CALCULATE (
+        SUM ( analitica_pense2019[peso] ),
+        analitica_pense2019[dom] = TRUE (),
+        NOT ISBLANK ( analitica_pense2019[autoavaliacao_neg] )
+    )
+RETURN DIVIDE ( Num, Den )
+
+% Sofrimento — Brasil =
+CALCULATE ( [% Sofrimento frequente], REMOVEFILTERS ( d_uf ), REMOVEFILTERS ( analitica_pense2019[uf] ) )
+
+Diferença vs Brasil (p.p.) =
+( [% Sofrimento frequente] - [% Sofrimento — Brasil] ) * 100
+
+// Título dinâmico para cartões e gráficos (muda com o filtro de UF/Região)
+Título dinâmico =
+VAR UF = SELECTEDVALUE ( d_uf[sigla_uf], "Brasil" )
+RETURN UF & ": " & FORMAT ( [% Sofrimento frequente], "0,0%" ) & " dos alunos relatam sofrimento frequente"
+
+// Cor por situação (usar em Formatação condicional > Cor de preenchimento > Valor do campo)
+// Só faz sentido na tabela pbi_uf (que traz a coluna Situação, já com correção de Holm)
+Cor Situação UF =
+SWITCH (
+    SELECTEDVALUE ( pbi_uf[Situação] ),
+    "Acima do Brasil", "#7A1020",
+    "Abaixo do Brasil", "#5F6B73",
+    "#C9C2C0"
+)
+
+// Cor para destacar 3 ou mais vulnerabilidades no gráfico de acúmulo (tabela pbi_acumulo)
+Cor Acúmulo =
+IF ( SELECTEDVALUE ( pbi_acumulo[Vulnerabilidades] ) IN { "3", "4 ou mais" }, "#7A1020", "#A9B1B6" )

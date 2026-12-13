@@ -1,0 +1,17 @@
+Fator;Grupo;valor;%;IC95% inf;IC95% sup;n
+Amigos próximos;Tem 1 ou mais;0,0;17,1227;16,5981;17,6473;119381
+Amigos próximos;Nenhum;1,0;31,5334;28,7371;34,3298;4135
+Sexo;Masculino;0,0;8,0183;7,5531;8,4836;60525
+Sexo;Feminino;1,0;26,9867;26,2013;27,7722;62784
+Sofreu bullying (colegas, 30 dias);Não sofreu;0,0;11,8172;11,2564;12,378;74797
+Sofreu bullying (colegas, 30 dias);Sofreu;1,0;26,8326;25,9539;27,7113;48609
+Sofreu cyberbullying (30 dias);Não sofreu;0,0;14,4379;13,9274;14,9485;107629
+Sofreu cyberbullying (30 dias);Sofreu;1,0;39,0296;37,3381;40,721;15810
+Pais entendem seus problemas?;Entendem;0,0;10,9056;10,4105;11,4006;82529
+Pais entendem seus problemas?;Raramente/nunca entendem;1,0;31,6398;30,6994;32,5802;40768
+Agressão física por familiar (12 meses);Não sofreu;0,0;15,2469;14,7018;15,792;95842
+Agressão física por familiar (12 meses);Sofreu;1,0;26,897;25,8333;27,9607;27020
+Tipo de escola;Pública;0,0;17,9766;17,3688;18,5844;64025
+Tipo de escola;Privada;1,0;16,0208;15,4551;16,5864;59572
+Faixa etária;13 a 15 anos;0,0;16,9132;16,2636;17,5628;81440
+Faixa etária;16 ou 17 anos;1,0;19,1129;18,3596;19,8661;42157

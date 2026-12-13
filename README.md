@@ -5,6 +5,8 @@
 **App ao vivo (sem precisar instalar nada):**
 https://pense2019-saude-menta-mik7kzznfxgzzbepyhyfx6.streamlit.app/
 
+**Painel Power BI:** os mesmos resultados num painel executivo de 3 páginas (panorama, comparação entre estados e grupos mais expostos). Arquivo e detalhes em [`powerbi/`](powerbi/).
+
 Projeto FMU TECH Inovação 2026.2 (Bacharelado em Estatística, ODS 3), apresentação em
 7-8/dez/2026. Este README é o ponto de partida para o grupo: explica a pesquisa, a
 estrutura do repositório e como rodar tudo na sua máquina.
@@ -82,6 +84,10 @@ tests/
   test_estatistica.py       # Testa src/estatistica.py com dados sintéticos de verdade conhecida
   test_tabelas_ibge.py      # Testa a leitura das tabelas do IBGE
   test_painel.py            # Testa src/painel.py (Holm, ranking, acúmulo, diferenças, formatação)
+powerbi/
+  Dashboard_Saude_Mental.pbix  # Painel executivo em Power BI (mesmos números do app)
+  dados/                    # Tabelas agregadas que alimentam o painel (pbi_*.csv)
+  README.md                 # O que o painel mostra e como abrir
 requirements.txt
 ```
 
